@@ -89,7 +89,7 @@ export const schema = z.object({
   sigOrderMarks: urlSafe(coercedBoolean).default(false),
   pageScaling,
   pagePositioning,
-  mainForeEdgePaddingPt: urlSafe(z.coerce.number()).default(0),
+  mainForeEdgePaddingPt: urlSafe(z.coerce.number()).default(34.01), // 12mm default
   bindingEdgePaddingPt: urlSafe(z.coerce.number()).default(0),
   topEdgePaddingPt: urlSafe(z.coerce.number()).default(0),
   bottomEdgePaddingPt: urlSafe(z.coerce.number()).default(0),

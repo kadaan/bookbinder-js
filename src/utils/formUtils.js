@@ -34,7 +34,7 @@ const fromFormToConfiguration = (form) =>
     cutMarks: form.has('cutmarks'),
     pageScaling: form.get('page_scaling'),
     pagePositioning: form.get('page_positioning'),
-    mainForeEdgePaddingPt: mmToPt(Number(form.get('main_fore_edge_padding_pt') || 0)),
+    mainForeEdgePaddingPt: mmToPt(Number(form.get('main_fore_edge_padding_pt') || 12)),
     bindingEdgePaddingPt: mmToPt(Number(form.get('binding_edge_padding_pt') || 0)),
     topEdgePaddingPt: mmToPt(Number(form.get('top_edge_padding_pt') || 0)),
     bottomEdgePaddingPt: mmToPt(Number(form.get('bottom_edge_padding_pt') || 0)),
