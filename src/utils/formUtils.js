@@ -53,8 +53,8 @@ const fromFormToConfiguration = (form) =>
 
     sewingMarksEnabled: form.has('add_sewing_marks_checkbox'),
     sewingMarkLocation: form.get('sewing_mark_locations'),
-    sewingMarksMarginPt: mmToPt(Number(form.get('sewing_marks_margin_pt') || 0)),
-    sewingMarksAmount: form.get('sewing_marks_amount'),
+    sewingMarksMarginPt: mmToPt(Number(form.get('sewing_marks_margin_pt') || 25.4)),
+    sewingMarksAmount: form.get('sewing_marks_amount') || 3,
     sewingMarksTapeWidthPt: mmToPt(Number(form.get('sewing_marks_tape_width_pt') || 0)),
   });
 

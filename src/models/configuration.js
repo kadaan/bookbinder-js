@@ -106,7 +106,7 @@ export const schema = z.object({
   sewingMarkLocation,
   sewingMarksMarginPt: urlSafe(z.coerce.number()).default(72),
   sewingMarksAmount: urlSafe(z.coerce.number()).default(3),
-  sewingMarksTapeWidthPt: urlSafe(z.coerce.number()).default(36),
+  sewingMarksTapeWidthPt: urlSafe(z.coerce.number()).default(0),
 
   paperSizeCustomWidth: urlSafe(z.coerce.number()).default(0),
   paperSizeCustomHeight: urlSafe(z.coerce.number()).default(0),

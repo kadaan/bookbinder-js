@@ -147,17 +147,16 @@ export function drawSewingMarks(
   // |-POSITION-| |      |
 
   // Left pages have spine position on the edge :/
-  console.log('try to draw');
+  console.log('Sewing marks for sigDetails:', sigDetails, ' at position:', position);
+  console.log('  sewingMarkLocation:', sewingMarkLocation);
+  console.log('  amount:', amount, ' marginPt:', marginPt, ' tapeWidthPt:', tapeWidthPt);
+  
   if (position.isLeftPage) return [];
-  console.log('  on right');
 
   if (sewingMarkLocation == 'only_out' && !sigDetails.isSigStart) return [];
-  console.log('  a');
   if (sewingMarkLocation == 'only_in' && !sigDetails.isSigMiddle) return [];
-  console.log('  b');
   if (sewingMarkLocation == 'in_n_out' && !(sigDetails.isSigStart || sigDetails.isSigMiddle))
     return [];
-  console.log('  c');
 
   var arePageRotated = Math.abs(position.rotation) === 90;
   let totalSpineHeight = 0;
