@@ -7,8 +7,10 @@ import { join } from 'path';
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
-    width: 1200,
-    height: 900,
+    width: 796,
+    height: 775,
+    minWidth: 796,
+    minHeight: 775,
     webPreferences: {
       preload: join(__dirname, '../preload/index.mjs'),
       // Keep web security features enabled

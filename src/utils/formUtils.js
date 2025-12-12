@@ -5,6 +5,7 @@
 import { schema } from '../models/configuration';
 import { clearLocalSettings, getLocalSettings, setLocalSettings } from './localStorageUtils';
 import {
+  mmToPt,
   renderFormFromSettings,
   renderInfoBox,
   renderPageCount,
@@ -33,14 +34,14 @@ const fromFormToConfiguration = (form) =>
     cutMarks: form.has('cutmarks'),
     pageScaling: form.get('page_scaling'),
     pagePositioning: form.get('page_positioning'),
-    mainForeEdgePaddingPt: form.get('main_fore_edge_padding_pt'),
-    bindingEdgePaddingPt: form.get('binding_edge_padding_pt'),
-    topEdgePaddingPt: form.get('top_edge_padding_pt'),
-    bottomEdgePaddingPt: form.get('bottom_edge_padding_pt'),
+    mainForeEdgePaddingPt: mmToPt(Number(form.get('main_fore_edge_padding_pt') || 0)),
+    bindingEdgePaddingPt: mmToPt(Number(form.get('binding_edge_padding_pt') || 0)),
+    topEdgePaddingPt: mmToPt(Number(form.get('top_edge_padding_pt') || 0)),
+    bottomEdgePaddingPt: mmToPt(Number(form.get('bottom_edge_padding_pt') || 0)),
     sigFormat: form.get('sig_format'),
     sigLength: form.get('sig_length'),
     customSigLength: form.get('custom_sig'),
-    foreEdgePaddingPt: form.get('fore_edge_padding_pt'),
+    foreEdgePaddingPt: mmToPt(Number(form.get('fore_edge_padding_pt') || 0)),
     wackySpacing: form.get('wacky_spacing'),
     fileDownload: form.get('file_download'),
     printFile: form.get('print_file'),
@@ -50,9 +51,9 @@ const fromFormToConfiguration = (form) =>
 
     sewingMarksEnabled: form.has('add_sewing_marks_checkbox'),
     sewingMarkLocation: form.get('sewing_mark_locations'),
-    sewingMarksMarginPt: form.get('sewing_marks_margin_pt'),
+    sewingMarksMarginPt: mmToPt(Number(form.get('sewing_marks_margin_pt') || 0)),
     sewingMarksAmount: form.get('sewing_marks_amount'),
-    sewingMarksTapeWidthPt: form.get('sewing_marks_tape_width_pt'),
+    sewingMarksTapeWidthPt: mmToPt(Number(form.get('sewing_marks_tape_width_pt') || 0)),
   });
 
 /**

@@ -5,6 +5,29 @@
 import { PAGE_SIZES } from '../constants';
 import { handleSewingMarksCheckboxState } from './clickHandlers.js';
 
+// Conversion constants
+const PT_TO_MM = 25.4 / 72; // ~0.352778
+const MM_TO_PT = 72 / 25.4; // ~2.83465
+
+/**
+ * Convert points to millimeters with appropriate precision
+ * @param {number} pt - Value in points
+ * @param {number} decimals - Number of decimal places (default: 2)
+ * @returns {number} Value in millimeters
+ */
+export function ptToMm(pt, decimals = 2) {
+  return Number((pt * PT_TO_MM).toFixed(decimals));
+}
+
+/**
+ * Convert millimeters to points
+ * @param {number} mm - Value in millimeters
+ * @returns {number} Value in points
+ */
+export function mmToPt(mm) {
+  return mm * MM_TO_PT;
+}
+
 export function renderPageCount(book) {
   const pageCount = document.getElementById('page_count');
   pageCount.innerText = book.pagecount;
@@ -65,16 +88,17 @@ export function updatePageLayoutInfo(info) {
 
   document.getElementById('page_grid_layout').innerText =
     `${info.dimensions.layout.rows} rows x ${info.dimensions.layout.cols} cols`;
-  document.getElementById('page_grid_dimensions').innerText = `${paperDims[0]}, ${paperDims[1]}`;
+  document.getElementById('page_grid_dimensions').innerText =
+    `${ptToMm(paperDims[0])} × ${ptToMm(paperDims[1])}`;
   document.getElementById('pdf_source_dimensions').innerText =
-    `${info.cropbox.width}, ${info.cropbox.height}`;
+    `${ptToMm(info.cropbox.width)} × ${ptToMm(info.cropbox.height)}`;
   document.getElementById('pdf_page_dimensions').innerText =
-    `${pdfDims[0].toFixed(2)}, ${pdfDims[1].toFixed(2)}`;
+    `${ptToMm(pdfDims[0])} × ${ptToMm(pdfDims[1])}`;
   document.getElementById('pdf_offset_dimensions').innerHTML = `
-  ${info.dimensions.xBindingShiftFunc().toFixed(2)} from spine <BR>
-  ${info.dimensions.yTopShiftFunc().toFixed(2)} from top <BR>
-  ${info.dimensions.xForeEdgeShiftFunc().toFixed(2)} from fore edge <BR>
-  ${info.dimensions.yBottomShiftFunc().toFixed(2)} from bottom
+  ${ptToMm(info.dimensions.xBindingShiftFunc())} from spine <BR>
+  ${ptToMm(info.dimensions.yTopShiftFunc())} from top <BR>
+  ${ptToMm(info.dimensions.xForeEdgeShiftFunc())} from fore edge <BR>
+  ${ptToMm(info.dimensions.yBottomShiftFunc())} from bottom
   `;
   document.getElementById('pdf_scale_dimensions').innerText =
     `${info.dimensions.pdfScale[0].toFixed(2)}, ${info.dimensions.pdfScale[1].toFixed(2)}`;
@@ -210,23 +234,23 @@ export function renderFormFromSettings(configuration) {
   document.querySelector('select[name="sewing_mark_locations"]').value =
     configuration.sewingMarkLocation;
   document.querySelector('input[name="sewing_marks_margin_pt"]').value =
-    configuration.sewingMarksMarginPt;
+    ptToMm(configuration.sewingMarksMarginPt);
   document.querySelector('input[name="sewing_marks_amount"]').value =
     configuration.sewingMarksAmount;
   document.querySelector('input[name="sewing_marks_tape_width_pt"]').value =
-    configuration.sewingMarksTapeWidthPt;
+    ptToMm(configuration.sewingMarksTapeWidthPt);
 
-  // Set freeform inputs
+  // Set freeform inputs (convert pt to mm for display)
   document.querySelector('input[name="main_fore_edge_padding_pt"]').value =
-    configuration.mainForeEdgePaddingPt;
+    ptToMm(configuration.mainForeEdgePaddingPt);
   document.querySelector('input[name="binding_edge_padding_pt"]').value =
-    configuration.bindingEdgePaddingPt;
+    ptToMm(configuration.bindingEdgePaddingPt);
   document.querySelector('input[name="top_edge_padding_pt"]').value =
-    configuration.topEdgePaddingPt;
+    ptToMm(configuration.topEdgePaddingPt);
   document.querySelector('input[name="bottom_edge_padding_pt"]').value =
-    configuration.bottomEdgePaddingPt;
+    ptToMm(configuration.bottomEdgePaddingPt);
   document.querySelector('input[name="fore_edge_padding_pt"]').value =
-    configuration.foreEdgePaddingPt;
+    ptToMm(configuration.foreEdgePaddingPt);
   document.querySelector('input[name="flyleafs"]').value = configuration.flyleafs;
 
   // Set select options

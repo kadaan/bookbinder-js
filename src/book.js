@@ -308,6 +308,7 @@ export class Book {
    */
   async createoutputfiles(isPreview) {
     let previewPdf = null;
+    let typesetPdfBytes = null;
 
     //  create a directory named after the input pdf and fill it with
     //  the signatures
@@ -327,7 +328,7 @@ export class Book {
     ) {
       const signatures = [{}];
       previewPdf = await this.generateClassicFiles(isPreview, signatures);
-      if (!isPreview) await this.saveClassicFiles(signatures);
+      if (!isPreview) typesetPdfBytes = await this.saveClassicFiles(signatures);
       var rotationMetaInfo =
         (this.paper_rotation_90 ? 'paper_rotated' : '') +
         (this.source_rotation == 'none' ? '' : `_${this.source_rotation}`);
@@ -350,7 +351,14 @@ export class Book {
 
     if (previewPdf != null) await this.displayPreview(previewPdf);
 
-    if (!isPreview) return this.saveZip();
+    if (!isPreview && typesetPdfBytes) {
+      // Save PDF directly with (TYPESET) suffix
+      const inputNameWithoutExt = this.inputpdf.replace(/\.pdf$/i, '');
+      const outputFilename = `${inputNameWithoutExt} (TYPESET).pdf`;
+      const blob = new Blob([typesetPdfBytes], { type: 'application/pdf' });
+      saveAs(blob, outputFilename);
+      return Promise.resolve(1);
+    }
     else return Promise.resolve(1);
   }
 
@@ -397,6 +405,8 @@ export class Book {
    * @param {Object} signatures
    */
   async saveClassicFiles(signatures) {
+    let typesetPdfBytes = null;
+
     if (this.print_file != 'aggregated') {
       const saveSignatures = async () => {
         const tasks = signatures.map(async (sig) => {
@@ -456,11 +466,14 @@ export class Book {
         if (aggregate.duplex) {
           await aggregate.duplex.save().then((pdfBytes) => {
             this.zip.file(`${this.filename}_typeset.pdf`, pdfBytes);
+            typesetPdfBytes = pdfBytes;
           });
         }
       };
       await saveAggregate();
     }
+
+    return typesetPdfBytes;
   }
 
   /**
@@ -686,6 +699,7 @@ export class Book {
   }
 
   bundleSettings() {
+    return
     const currentConfig = loadConfiguration();
     const settings =
       `Imposer settings: ${JSON.stringify(currentConfig, null, 2)}` +
@@ -699,7 +713,7 @@ export class Book {
     this.bundleSettings();
     return this.zip.generateAsync({ type: 'blob' }).then((blob) => {
       console.log('  calling saveAs on ', this.filename);
-      saveAs(blob, `${this.filename}_bookbinder.zip`);
+      saveAs(blob, `${this.inputpdf}_bookbinder.zip`);
     });
   }
 

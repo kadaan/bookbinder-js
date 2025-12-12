@@ -1,7 +1,7 @@
 <section class="section">
   <h2>PDF Markup</h2>
   <p class="flash attention small" style="display:none">(does not currently work with Wacky Small Layouts -- soon!)</p>
-  <label
+  <label style="display:none"
     >Add Foldlines:
     <input type="checkbox" name="cropmarks" />
     <span
@@ -11,7 +11,7 @@
       >ℹ️
     </span>
   </label>
-  <label
+  <label style="display:none"
     >Add Cutlines: <input type="checkbox" name="cutmarks" />
     <span data-balloon-length="medium" aria-label="Adds cutting guidelines" data-balloon-pos="up">
       ℹ️</span
@@ -48,9 +48,9 @@
     <label
       >Draw marks on:
       <select name="sewing_mark_locations" id="sewing_mark_locations" class="inline">
-        <option value="all" selected="selected">center of every folio</option>
+        <option value="all">center of every folio</option>
         <option value="only_out">only on spine</option>
-        <option value="only_in">only in center of signature</option>
+        <option value="only_in" selected="selected">only in center of signature</option>
         <option value="in_n_out">both spine and center of signature</option>
       </select>
     </label>
@@ -63,7 +63,8 @@
           id="sewing_marks_margin_pt"
           name="sewing_marks_margin_pt"
           class="layout_margin_user_input_field inline"
-        />pt</label
+          value="19"
+        />mm</label
       >
 
       <label
@@ -73,6 +74,7 @@
           id="sewing_marks_amount"
           name="sewing_marks_amount"
           class="layout_margin_user_input_field inline"
+          value="3"
       /></label>
 
       <label
@@ -82,7 +84,7 @@
           id="sewing_marks_tape_width_pt"
           name="sewing_marks_tape_width_pt"
           class="layout_margin_user_input_field inline"
-        />pt</label
+        />mm</label
       >
     </div>
     <img

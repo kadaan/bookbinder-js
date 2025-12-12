@@ -36,7 +36,7 @@ const sourceRotation = urlSafe(
 ).default('none');
 
 const sewingMarkLocation = urlSafe(z.enum(['all', 'only_out', 'only_in', 'in_n_out'])).default(
-  'all'
+  'only_in'
 );
 
 /** @type { keyof typeof import("../constants").PAGE_SIZES } */
