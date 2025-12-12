@@ -5,17 +5,17 @@
   /></label>
   <!-- <span class="row"><label>Page Size: <span id="page_size"></span></span> -->
   <!-- <span class="row">Page Ratio: <span id="input_ratio"></span></span> -->
-  <p class="flash variant">
+  <p class="flash variant" style="display:none">
     While some PDF viewers display the first two pages as a spread, be aware the first page, which
     is odd, will be on the right when printed. The first printed spread are pages 2 & 3 of your PDF
     document. Evens always on the left, odds always on the right.
   </p>
-  <label for="print_file"
+  <label for="print_file" style="display:none"
     >Generated Files:
     <select name="print_file" id="print_file" class="inline">
       <option value="aggregated">Aggregated File Only</option>
-      <option value="both" selected>Both aggregated & per signature files</option>
-      <option value="signatures">Signature Files Only</option>
+      <option value="both">Both aggregated & per signature files</option>
+      <option value="signatures" selected>Signature Files Only</option>
     </select>
   </label>
 </section>

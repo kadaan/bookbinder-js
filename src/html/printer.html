@@ -1,19 +1,19 @@
-<section class="section" id="printer_info">
+<section class="section" id="printer_info" style="display:none">
   <header><h2>Printer</h2></header>
   <label for="paper_size"
     >Paper size:
     <select name="paper_size" id="paper_size" class="inline"></select
   ></label>
   <div class="ml-2 input-group">
-    <label for="paper_size_unit"
+    <label for="paper_size_unit" style="display:none"
       >Display unit for paper selection:
       <select name="paper_size_unit" id="paper_size_unit" class="inline">
-        <option label="Points" value="pt" />
+        <option label="Points" value="pt" selected />
         <option label="Inches" value="in" />
         <option label="Centimeters" value="cm" />
       </select>
     </label>
-    <label for="paper_size_unit" class="mb-1"
+    <label for="paper_size_unit" class="mb-1" style="display:none"
       >Dimensions for CUSTOM:
       <input
         type="number"
@@ -38,11 +38,11 @@
     </label>
   </div>
 
-  <label for="printer_type"
+  <label for="printer_type" style="display:none"
     >Printer type:
     <select name="printer_type" id="printer_type" class="inline">
-      <option value="single" selected>Single-Sided</option>
-      <option value="duplex">Duplex</option>
+      <option value="single">Single-Sided</option>
+      <option value="duplex" selected>Duplex</option>
     </select>
     <span
       data-balloon-length="medium"
@@ -51,7 +51,7 @@
       >ℹ️</span
     ></label
   >
-  <label for="paper_rotation_90"
+  <label for="paper_rotation_90" style="display:none"
     >Rotate Paper 90°: <input type="checkbox" name="paper_rotation_90" id="paper_rotation_90" />
     <span
       data-balloon-length="medium"
@@ -61,10 +61,10 @@
     ></label
   >
 
-  <label class="mb-1"
+  <label class="mb-1" style="display:none"
     >Alternate Page Rotation (AKA Flip on Long Side):<input type="checkbox" name="rotate_page"
   /></label>
-  <p class="flash attention" id="folio_warning">
+  <p class="flash attention" id="folio_warning" style="display:none">
     <b>NOTE:</b> Not currently working for folios, sorry! Use the
     <a href="%BASE_URL%old/index.html">old version</a>
     for now.

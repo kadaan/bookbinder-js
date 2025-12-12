@@ -134,7 +134,7 @@ export function renderPaperSelectOptions() {
     const opt = document.createElement('option');
     opt.setAttribute('value', key);
     opt.setAttribute('name', key);
-    if (key == 'A4') {
+    if (key == 'LETTER') {
       opt.setAttribute('selected', true);
     }
     opt.innerText = key;

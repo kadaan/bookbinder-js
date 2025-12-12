@@ -1,6 +1,6 @@
 <section class="section">
   <h2>PDF Markup</h2>
-  <p class="flash attention small">(does not currently work with Wacky Small Layouts -- soon!)</p>
+  <p class="flash attention small" style="display:none">(does not currently work with Wacky Small Layouts -- soon!)</p>
   <label
     >Add Foldlines:
     <input type="checkbox" name="cropmarks" />
@@ -17,7 +17,7 @@
       ℹ️</span
     >
   </label>
-  <label
+  <label style="display:none"
     >Add PDF bounds indicators (spine):
     <input type="checkbox" name="pdf_edge_marks" />
     <span
@@ -28,7 +28,7 @@
       ℹ️</span
     >
   </label>
-  <label
+  <label style="display:none"
     >Add signature order marks (spine):
     <input type="checkbox" name="sig_order_marks" />
     <span
@@ -43,7 +43,7 @@
     <input type="checkbox" id="add_sewing_marks_checkbox" name="add_sewing_marks_checkbox"
   /></label>
 
-  <details id="sewing_marks_details">
+  <details id="sewing_marks_details" style="display:none">
     <summary>Detailed settings for sewing</summary>
     <label
       >Draw marks on:

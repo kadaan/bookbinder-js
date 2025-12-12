@@ -42,7 +42,7 @@ const sewingMarkLocation = urlSafe(z.enum(['all', 'only_out', 'only_in', 'in_n_o
 /** @type { keyof typeof import("../constants").PAGE_SIZES } */
 const availablePaperSizes = Object.keys(PAGE_SIZES);
 
-const paperSize = urlSafe(z.enum([...availablePaperSizes, 'CUSTOM'])).default('A4');
+const paperSize = urlSafe(z.enum([...availablePaperSizes, 'CUSTOM'])).default('LETTER');
 
 const paperSizeUnit = urlSafe(z.enum(['pt', 'in', 'cm'])).default('pt');
 
@@ -52,7 +52,7 @@ const pageLayout = urlSafe(z.enum(['folio', 'quarto', 'octavo', 'sextodecimo']))
 
 const pageScaling = urlSafe(z.enum(['centered', 'lockratio', 'stretch'])).default('lockratio');
 
-const pagePositioning = urlSafe(z.enum(['centered', 'binding_aligned'])).default('centered');
+const pagePositioning = urlSafe(z.enum(['centered', 'binding_aligned'])).default('binding_aligned');
 
 const sigFormat = urlSafe(
   z.enum([
@@ -68,11 +68,11 @@ const sigFormat = urlSafe(
     'a_4_8s',
     'a10_6_10s',
   ])
-).default('standardsig');
+).default('booklet');
 
 const wackySpacing = urlSafe(z.enum(['wacky_pack', 'wacky_gap'])).default('wacky_pack');
 
-const printFile = urlSafe(z.enum(['aggregated', 'signatures', 'both'])).default('both');
+const printFile = urlSafe(z.enum(['aggregated', 'signatures', 'both'])).default('signatures');
 
 export const schema = z.object({
   printFile,
@@ -98,7 +98,7 @@ export const schema = z.object({
   customSigLength: urlSafe(commaSeparatedNumberList).default(null), // Specific to custom.
   foreEdgePaddingPt: urlSafe(z.coerce.number()).default(0), // specific to wacky small
   wackySpacing, // specific to wacky small
-  flyleafs: urlSafe(z.coerce.number()).default(1),
+  flyleafs: urlSafe(z.coerce.number()).default(0),
 
   sewingMarksEnabled: urlSafe(coercedBoolean).default(false),
   sewingMarkLocation,

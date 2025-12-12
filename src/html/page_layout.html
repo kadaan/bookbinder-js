@@ -1,17 +1,17 @@
 <section class="section" id="book_size">
   <header><h2>Page Layout</h2></header>
-  <label for="pagelayout" class="mb-1"
+  <label for="pagelayout" class="mb-1" style="display:none"
     >Style:
     <select name="pagelayout" id="pagelayout" class="inline">
-      <option id="folio" value="folio">Folio - two pages per side of sheet</option>
-      <option id="quarto" value="quarto" selected>Quarto - four pages per side of sheet</option>
+      <option id="folio" value="folio" selected>Folio - two pages per side of sheet</option>
+      <option id="quarto" value="quarto">Quarto - four pages per side of sheet</option>
       <option id="octavo" value="octavo">Octavo - eight pages per side of sheet</option>
       <option id="sextodecimo" value="sextodecimo">
         Sextodecimo - sixteen pages per side of sheet
       </option>
     </select>
   </label>
-  <details>
+  <details style="display:none">
     <summary>Folding instructions for quarto/octavo</summary>
     <p>
       Folding these two layouts is slightly more complex than the simple single-fold folio. Both of
@@ -35,7 +35,7 @@
     </p>
   </details>
 
-  <label for="page_scaling"
+  <label for="page_scaling" style="display:none"
     >Page scaling:
     <select name="page_scaling" id="page_scaling" class="inline">
       <option value="centered">Original</option>
@@ -44,11 +44,11 @@
     </select>
   </label>
 
-  <label for="page_positioning"
+  <label for="page_positioning" style="display:none"
     >Page Positioning:
     <select name="page_positioning" id="page_positioning" class="inline">
-      <option value="centered" selected>Centered</option>
-      <option value="binding_aligned">Snug against binding edge</option>
+      <option value="centered">Centered</option>
+      <option value="binding_aligned" selected>Snug against binding edge</option>
     </select>
   </label>
 
@@ -61,9 +61,10 @@
           id="main_fore_edge_padding_pt"
           name="main_fore_edge_padding_pt"
           class="layout_margin_user_input_field inline"
+          value="0"
         />pt</label
       >
-      <label
+      <label style="display:none"
         >Binding Margin:
         <input
           type="number"
@@ -79,6 +80,7 @@
           id="top_edge_padding_pt"
           name="top_edge_padding_pt"
           class="layout_margin_user_input_field inline"
+          value="0"
         />pt</label
       >
       <label
@@ -88,6 +90,7 @@
           id="bottom_edge_padding_pt"
           name="bottom_edge_padding_pt"
           class="layout_margin_user_input_field inline"
+          value="0"
         />pt</label
       >
     </div>
