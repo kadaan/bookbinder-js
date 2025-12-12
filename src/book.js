@@ -171,27 +171,23 @@ export class Book {
     this.pagecount = this.currentdoc.getPageCount();
     this.orderedpages = Array.from({ length: this.pagecount }, (x, i) => i);
 
-    for (let i = 0; i < this.flyleafs; i++) {
-      this.orderedpages.unshift('b');
-      this.orderedpages.unshift('b');
-
-      this.orderedpages.push('b');
-      this.orderedpages.push('b');
-    }
-
     //      padding calculations if needed
     const pagetotal = this.orderedpages.length;
 
     //     calculate how many sheets of paper the output document needs
     let sheets = Math.floor(pagetotal / this.per_sheet);
 
-    //      pad out end of document if necessary
+    //      pad out end of document if necessary to ensure multiple of per_sheet
+    //      Insert blanks BEFORE the last page so front and back covers are on outermost sheet
     if (pagetotal % this.per_sheet > 0) {
       sheets += 1;
       const padding = sheets * this.per_sheet - pagetotal;
+      // Insert blanks before the last page (back cover)
+      const lastPage = this.orderedpages.pop();
       for (let i = 0; i < padding; i++) {
         this.orderedpages.push('b');
       }
+      this.orderedpages.push(lastPage);
     }
     console.log(`Calculated pagecount [${this.pagecount}] and ordered pages: ${this.orderedpages}`);
   }
