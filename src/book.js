@@ -2,7 +2,16 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-import { PDFDocument, PDFEmbeddedPage, degrees } from '@cantoo/pdf-lib';
+import {
+  PDFDocument,
+  PDFEmbeddedPage,
+  degrees,
+  pushGraphicsState,
+  popGraphicsState,
+  rectangle,
+  clip,
+  endPath
+} from '@cantoo/pdf-lib';
 import { saveAs } from 'file-saver';
 import { Signatures } from './signatures.js';
 import { WackyImposition } from './wacky_imposition.js';
@@ -128,6 +137,8 @@ export class Book {
       binding: configuration.bindingEdgePaddingPt,
       fore_edge: configuration.mainForeEdgePaddingPt,
     };
+
+    this.creep_correction_page_thickness_pt = configuration.creepCorrectionPageThicknessPt;
   }
 
   /**
@@ -508,7 +519,7 @@ export class Book {
    * @param {PageInfo[]} config.pageList : see documentation at top of file
    * @param {boolean} config.back : is 'back' of page  (boolean)
    * @param {boolean} config.alt : alternate pages (boolean)
-   * @param {number} config.maxSigCount
+   * @param {number} config.maxSigCount: Total number of signatures
    * @return reference to the new PDF created
    */
   async writepages(config) {
@@ -539,8 +550,12 @@ export class Book {
 
     let side2flag = back;
 
+    let sheet = 0;
+    const maxSheetIndex = pagelist.length / 2 - 1;
     while (block_end <= pagelist.length) {
       const sigDetails = pagelist.slice(block_start, block_end);
+      const creepCorrection = this.creep_correction_page_thickness_pt ? (maxSheetIndex - sheet) * this.creep_correction_page_thickness_pt : 0;
+      console.log(`Sheet ${sheet} of ${maxSheetIndex}: Page thickness: ${this.creep_correction_page_thickness_pt}pt, creep correction: ${creepCorrection}pt`);
       side2flag = this.draw_block_onto_page({
         outPDF: outPDF,
         embeddedPages: embeddedPages,
@@ -557,13 +572,17 @@ export class Book {
         side2flag: side2flag,
         maxSigCount: maxSigCount,
         sewingMarks: this.sewingMarks,
+        sheet: sheet,
+        creepCorrection: creepCorrection,
       });
       block_start += offset;
       block_end += offset;
+      sheet++;
     }
 
     return outPDF;
   }
+
   /**
    *
    * @param {Object} config - object /w the following parameters:
@@ -582,6 +601,7 @@ export class Book {
    * @param {PDFDocument} [config.outPDF]: PDF to write to, in addition to PDF created w/ `outname` (or null)
    * @param {(PDFEmbeddedPage|string)[]} [config.embeddedPages] : pages already embedded in the `destPdf` to assemble in addition (or null)
    * @param {SewingMarks} config.sewingMarks: config for drawing FrenchMarks
+   * @param {number} [config.creepCorrection] : amount of creep correction to apply to this block
    */
 
   draw_block_onto_page(config) {
@@ -599,6 +619,8 @@ export class Book {
     const maxSigCount = config.maxSigCount;
     let side2flag = config.side2flag;
     const sewingMarks = config.sewingMarks;
+    const sheet = config.sheet;
+    const creepCorrection = config.creepCorrection;
 
     const block = config.embeddedPages.slice(block_start, block_end);
     const currPage = outPDF.addPage(papersize);
@@ -615,13 +637,89 @@ export class Book {
         // blank page, move on.
       } else if (page instanceof PDFEmbeddedPage) {
         const { y, x, sx, sy, rotation } = positions[i];
+
+        // Apply clipping when creep correction is enabled
+        if (creepCorrection > 0) {
+          console.log(`Sheet ${sheet} creepCorrection: ${creepCorrection}, page ${i}`);
+          // Clip at the fold line to prevent overlap
+          // For 2-up layouts, the fold is at the midpoint of the sheet
+          let clipX, clipY, clipWidth, clipHeight;
+
+          switch(rotation) {
+            case 0:
+              // Fold is horizontal (top/bottom pages)
+              clipY = 0;
+              clipHeight = papersize[1];
+              if (i % 2 === 0) {
+                // Top page: clip right half
+                clipX = papersize[0] / 2;
+                clipWidth = papersize[0] / 2;
+              } else {
+                // Bottom page: clip left half
+                clipX = 0;
+                clipWidth = papersize[0] / 2;
+              }
+              break;
+            case -180:
+              clipY = 0;
+              clipHeight = papersize[1];
+              if (i % 2 === 0) {
+                clipX = 0;
+                clipWidth = papersize[0] / 2;
+              } else {
+                clipX = papersize[0] / 2;
+                clipWidth = papersize[0] / 2;
+              }
+              break;
+            case 90:
+              // Fold is vertical (left/right pages)
+              clipX = 0;
+              clipWidth = papersize[0];
+              if (i % 2 === 0) {
+                clipY = papersize[1] / 2;
+                clipHeight = papersize[1] / 2;
+              } else {
+                clipY = 0;
+                clipHeight = papersize[1] / 2;
+              }
+              break;
+            case -90:
+              clipX = 0;
+              clipWidth = papersize[0];
+              if (i % 2 === 0) {
+                clipY = 0;
+                clipHeight = papersize[1] / 2;
+              } else {
+                clipY = papersize[1] / 2;
+                clipHeight = papersize[1] / 2;
+              }
+              break;
+          }
+
+          console.log(`Sheet ${sheet}: Clipping region x:${clipX}, y:${clipY}, w:${clipWidth}, h:${clipHeight}`);
+
+          // Establish clipping region
+          currPage.pushOperators(
+            pushGraphicsState(),
+            rectangle(clipX, clipY, clipWidth, clipHeight),
+            clip(),
+            endPath()
+          );
+        }
+
+        // Draw the page with creep correction offset
         currPage.drawPage(page, {
-          y,
+          y: y + (i % 2 === 0 ? creepCorrection : -1 * (creepCorrection)),
           x,
           xScale: sx,
           yScale: sy,
           rotate: degrees(rotation),
         });
+
+        // Restore graphics state if clipping was applied
+        if (creepCorrection > 0) {
+          currPage.pushOperators(popGraphicsState());
+        }
       } else {
         console.error('Unexpected type for page: ', page);
       }

@@ -52,7 +52,7 @@
     </select>
   </label>
 
-  <span class="flex align-center layout_margin_user_input">
+  <span class="flex layout_margin_user_input">
     <div class="input-group mt-1">
       <label
         >Fore-Edge Margin:
@@ -93,6 +93,24 @@
           value="0"
         />mm</label
       >
+      <label
+        >Creep correction:
+        <input
+          type="number"
+          id="creep_correction_page_thickness_pt"
+          name="creep_correction_page_thickness_pt"
+          class="layout_margin_user_input_field inline"
+          step="0.00001"
+          value="0.10125"
+        />mm&nbsp;
+        <span
+          data-balloon-length="medium"
+          aria-label="Page thickness"
+          data-balloon-pos="up"
+        >
+          ℹ️</span
+        >
+      </label>
     </div>
     <div class="small shrink" style="max-width: 15em;display:none">
       White Space Manipulation. All values are in millimeters, relative to original document.<br /><br />1 mm ≈ 2.83 points

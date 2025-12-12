@@ -10,10 +10,6 @@ select.inline {
   width: auto;
 }
 
-input.inline[type='number'] {
-  width: 4em;
-}
-
 .layout_margin_user_input label {
   text-align: right;
   display: block;

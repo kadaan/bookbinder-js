@@ -94,7 +94,7 @@ export function calculateLayout(book) {
  * }
  */
 export function calculateDimensions(book) {
-  const { cropbox, padding_pt, papersize, page_layout, page_positioning, page_scaling } = book;
+  const { cropbox, padding_pt, papersize, page_layout, page_positioning, page_scaling} = book;
 
   const { width, height } = cropbox;
   const pageX = width + Math.max(padding_pt.binding, 0) + Math.max(padding_pt.fore_edge, 0);
