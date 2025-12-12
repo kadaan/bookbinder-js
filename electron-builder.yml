@@ -1,5 +1,5 @@
-appId: com.momijizukamori.bookbinder
-productName: Bookbinder
+appId: info.kadaan.bookbinder
+productName: Booklet Binder
 directories:
   output: release/${version}
 files:
