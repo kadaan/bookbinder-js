@@ -1,0 +1,19 @@
+appId: com.momijizukamori.bookbinder
+productName: Bookbinder
+directories:
+  output: release/${version}
+files:
+  - out/**/*
+  - package.json
+asarUnpack:
+  - out/main/index.js
+mac:
+  category: public.app-category.productivity
+win:
+  target:
+    - nsis
+linux:
+  category: Office
+  target:
+    - AppImage
+    - deb

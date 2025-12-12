@@ -113,3 +113,9 @@ docs/*.aux
 
 # Firefox debug storage
 tmp
+
+# Electron build outputs
+out/
+release/
+
+# Devbox
