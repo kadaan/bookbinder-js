@@ -20,6 +20,11 @@ section label {
   line-height: 2.25rem;
 }
 
+[aria-label][data-balloon-pos]::after {
+  line-height: 1.4 !important;
+  text-align: left !important;
+}
+
 #sig_format img {
   width: 100%;
   height: 100%;
