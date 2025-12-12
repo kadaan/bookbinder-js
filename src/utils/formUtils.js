@@ -39,6 +39,7 @@ const fromFormToConfiguration = (form) =>
     topEdgePaddingPt: mmToPt(Number(form.get('top_edge_padding_pt') || 0)),
     bottomEdgePaddingPt: mmToPt(Number(form.get('bottom_edge_padding_pt') || 0)),
     creepCorrectionPageThicknessPt: mmToPt(Number(form.get('creep_correction_page_thickness_pt') || 0.10125)),
+    duplexVerticalOffsetPt: mmToPt(Number(form.get('duplex_vertical_offset_pt') || 2)),
     sigFormat: form.get('sig_format'),
     sigLength: form.get('sig_length'),
     customSigLength: form.get('custom_sig'),

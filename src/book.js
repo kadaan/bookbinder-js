@@ -139,6 +139,7 @@ export class Book {
     };
 
     this.creep_correction_page_thickness_pt = configuration.creepCorrectionPageThicknessPt;
+    this.duplex_vertical_offset_pt = configuration.duplexVerticalOffsetPt;
   }
 
   /**
@@ -642,61 +643,25 @@ export class Book {
         if (creepCorrection > 0) {
           console.log(`Sheet ${sheet} creepCorrection: ${creepCorrection}, page ${i}`);
           // Clip at the fold line to prevent overlap
-          // For 2-up layouts, the fold is at the midpoint of the sheet
-          let clipX, clipY, clipWidth, clipHeight;
+          // For 2-up layouts with rotation -90, the fold is vertical (top/bottom pages)
 
-          switch(rotation) {
-            case 0:
-              // Fold is horizontal (top/bottom pages)
-              clipY = 0;
-              clipHeight = papersize[1];
-              if (i % 2 === 0) {
-                // Top page: clip right half
-                clipX = papersize[0] / 2;
-                clipWidth = papersize[0] / 2;
-              } else {
-                // Bottom page: clip left half
-                clipX = 0;
-                clipWidth = papersize[0] / 2;
-              }
-              break;
-            case -180:
-              clipY = 0;
-              clipHeight = papersize[1];
-              if (i % 2 === 0) {
-                clipX = 0;
-                clipWidth = papersize[0] / 2;
-              } else {
-                clipX = papersize[0] / 2;
-                clipWidth = papersize[0] / 2;
-              }
-              break;
-            case 90:
-              // Fold is vertical (left/right pages)
-              clipX = 0;
-              clipWidth = papersize[0];
-              if (i % 2 === 0) {
-                clipY = papersize[1] / 2;
-                clipHeight = papersize[1] / 2;
-              } else {
-                clipY = 0;
-                clipHeight = papersize[1] / 2;
-              }
-              break;
-            case -90:
-              clipX = 0;
-              clipWidth = papersize[0];
-              if (i % 2 === 0) {
-                clipY = 0;
-                clipHeight = papersize[1] / 2;
-              } else {
-                clipY = papersize[1] / 2;
-                clipHeight = papersize[1] / 2;
-              }
-              break;
+          // Calculate duplex offset for clipping adjustment
+          const duplexOffset = side2flag ? this.duplex_vertical_offset_pt : 0;
+
+          let clipY, clipHeight;
+          const clipX = 0;
+          const clipWidth = papersize[0];
+          if (i % 2 === 0) {
+            // Bottom page: clip bottom half (adjust by duplex offset)
+            clipY = 0 + duplexOffset;
+            clipHeight = papersize[1] / 2;
+          } else {
+            // Top page: clip top half (adjust by duplex offset)
+            clipY = papersize[1] / 2 + duplexOffset;
+            clipHeight = papersize[1] / 2;
           }
 
-          console.log(`Sheet ${sheet}: Clipping region x:${clipX}, y:${clipY}, w:${clipWidth}, h:${clipHeight}`);
+          console.log(`Sheet ${sheet}: Clipping region x:${clipX}, y:${clipY}, w:${clipWidth}, h:${clipHeight}, duplexOffset:${duplexOffset}`);
 
           // Establish clipping region
           currPage.pushOperators(
@@ -707,9 +672,17 @@ export class Book {
           );
         }
 
-        // Draw the page with creep correction offset
+        // Draw the page with creep correction offset and duplex offset
+        // Calculate vertical offset:
+        // - creepCorrection: based on sheet position in signature
+        // - duplexOffset: applies only to back pages (side2flag)
+        // Note: For rotation -90, clipping is in Y direction (top/bottom split)
+        // so duplex offset is also applied to clipping region (see above)
+        const duplexOffset = side2flag ? this.duplex_vertical_offset_pt : 0;
+        const totalYOffset = (i % 2 === 0 ? creepCorrection : -1 * creepCorrection) + duplexOffset;
+
         currPage.drawPage(page, {
-          y: y + (i % 2 === 0 ? creepCorrection : -1 * (creepCorrection)),
+          y: y + totalYOffset,
           x,
           xScale: sx,
           yScale: sy,

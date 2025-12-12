@@ -104,8 +104,26 @@
           value="0.10125"
         />mm&nbsp;
         <span
-          data-balloon-length="medium"
-          aria-label="Page thickness"
+          data-balloon-length="large"
+          aria-label="The thickness of each page used to calculate creep correction. Adjusts the binding edge margin of inner pages to compensate for paper thickness when folded."
+          data-balloon-pos="up"
+        >
+          ℹ️</span
+        >
+      </label>
+      <label
+        >Duplex vertical offset:
+        <input
+          type="number"
+          id="duplex_vertical_offset_pt"
+          name="duplex_vertical_offset_pt"
+          class="layout_margin_user_input_field inline"
+          step="0.1"
+          value="2"
+        />mm&nbsp;
+        <span
+          data-balloon-length="large"
+          aria-label="Adjusts back page position for duplex misalignment. Positive shifts down, negative shifts up."
           data-balloon-pos="up"
         >
           ℹ️</span

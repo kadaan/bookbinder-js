@@ -94,6 +94,7 @@ export const schema = z.object({
   topEdgePaddingPt: urlSafe(z.coerce.number()).default(0),
   bottomEdgePaddingPt: urlSafe(z.coerce.number()).default(0),
   creepCorrectionPageThicknessPt: urlSafe(z.coerce.number()).default(0.2870083125), // 0.10125mm default
+  duplexVerticalOffsetPt: urlSafe(z.coerce.number()).default(5.6693), // 2mm default
   sigFormat,
   sigLength: urlSafe(z.coerce.number()).default(4), // Specific to standard
   customSigLength: urlSafe(commaSeparatedNumberList).default(null), // Specific to custom.
